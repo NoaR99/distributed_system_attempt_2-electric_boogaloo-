@@ -70,7 +70,8 @@ def main():
                 client_socket.sendall(f"[JOB COMPLETION] Informing master Job {str(job_id)} complete\n".encode())
 
 
-
+# only send job id as a string to the master so it can use that info easily
+# this should be a server
 
     except socket.gaierror:
         print(f"Don't know about host {host_name}", file=sys.stderr)
@@ -82,6 +83,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
 
 
  
