@@ -66,8 +66,8 @@ def main():
                                         
                 # display on console that job is complete
                 print(f"Job {job_id} is complete\n")
-                # tell master that job is complete
-                client_socket.sendall(f"[JOB COMPLETION] Informing master Job {str(job_id)} complete\n".encode())
+                # tell master that job is complete -- send over just the job id as string
+                client_socket.sendall(f"{str(job_id)}\n".encode())
 
 
 # only send job id as a string to the master so it can use that info easily
