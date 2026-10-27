@@ -17,45 +17,48 @@ class Slave:
         else:
             time.sleep(10)
 
+   
 def main():
-
     # creating slaveA and slaveB
     slaveA = Slave("A")
     slaveB = Slave("B")
 
     if len(sys.argv) != 3:
-        print("Usage: python echo_client.py <host name> <port number>", file=sys.stderr)
+        print("Usage: python slave_server.py <host name> <port number>", file=sys.stderr)
         sys.exit(1)
 
     host_name = sys.argv[1]
-    port_number = int(sys.argv[2])
+    port_number = int(sys.argv[1])
 
     try:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_socket:
-            client_socket.connect((host_name, port_number))
+        # create a socket as a server
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
+            server_socket.bind((host_name, port_number))
+            server_socket.listen(1)
+            print(f"\n[SERVER] Listening on port {host_name}:{port_number}\n") 
 
+            # accept connection from client
+            client_socket, client_address = server_socket.accept()
+            print(f"[SERVER] Client connected from {client_address} \n")
+            
             with client_socket.makefile("r") as response_reader:
-                # 1) Read the welcome message from the server
-                welcome_response = response_reader.readline().rstrip("\n")
-                print(f"[SERVER MESSAGE] \"{welcome_response}\"\n")
-                
-                # 2) inital connection request to master
-                request = "Slave connected to master"
-                print(f"[RESPONDING] {request}\n")
-                client_socket.sendall((f"{request}\n").encode())  
 
-                # 3) read response to request
-                server_response = response_reader.readline().rstrip("\n")
-                print(f"[MASTER RESPONSE] \"{server_response}\"\n")
+                # 1) Read the message from the client
+                client_message = response_reader.readline().rstrip("\n")
+                print(f"[CLIENT MESSAGE] \"{client_message}\"\n")
+                
+                # 2) read the job info sent by client
+                job_response = response_reader.readline().rstrip("\n")
+                print(f"[JOB INFO RECEIVED] \"{job_response}\"\n")
 
                 # revert the string back to a list
-                job_info = ast.literal_eval(server_response)
+                job_info = ast.literal_eval(job_response)
                 job_type, job_id, process_type = job_info[0], job_info[1], job_info[2]
 
-                # 4) display on console that job was received
-                print(f"[JOB RECEIVED] Job type: {job_type}, Job ID: {job_id}, Sending to: Slave {process_type}\n")
+                # 3) display on console that job was received
+                print(f"[JOB RECEIVED] Job type: {job_type}, Job ID: {job_id}, Processing on: Slave {process_type}\n")
 
-                # process the job
+                # 4) process the job
                 # job_type and process_type may not match --> 
                 # ex: A slave may be type A but sent to slave B
                 if process_type == 'A':
@@ -63,15 +66,11 @@ def main():
                     
                 else:
                     slaveB.process_job(job_type, job_id)
-                                        
-                # display on console that job is complete
+                                   
+                # 5) display on console that job is complete
                 print(f"Job {job_id} is complete\n")
-                # tell master that job is complete -- send over just the job id as string
+                # tell client that job is complete -- send over just the job id as string
                 client_socket.sendall(f"{str(job_id)}\n".encode())
-
-
-# only send job id as a string to the master so it can use that info easily
-# this should be a server
 
     except socket.gaierror:
         print(f"Don't know about host {host_name}", file=sys.stderr)
