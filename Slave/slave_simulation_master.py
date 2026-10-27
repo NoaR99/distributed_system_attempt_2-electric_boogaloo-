@@ -20,7 +20,7 @@ def main():
             print(f"[CONNECTED] A client has connected from {client_address} \n")
 
             with client_socket:
-                # 1) send first message to the client when they connect
+                # 1) send first message to the client when they connectgit a
                 welcome_message = "Welcome to the master server\n"
                 client_socket.sendall(welcome_message.encode())
 
