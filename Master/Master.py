@@ -1,3 +1,7 @@
+"""
+I'm keeping this file because there are pieces of code that I want to keep but updates should be made only to master_v2
+"""
+
 import sys
 from Master.client_thread import ClientThread
 from servant_thread import ServantThread
