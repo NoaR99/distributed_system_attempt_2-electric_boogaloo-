@@ -53,13 +53,7 @@ def decide_sending(num_jobs):
         str_to_be_sent.append(i.p_state+ ":"+(str(i.j_id)))
 
     print(str_to_be_sent)
-        
-
-for i in range(100):
-    num_jobs = random.randint(1,15)
-
     print(f"time{i}")
-    decide_sending(num_jobs)
     str_to_be_sent.clear()    
     
 # convert to string
@@ -71,10 +65,20 @@ def send_jobs(sock):
         for user_input in str_to_be_sent:
             user_input = user_input.rstrip("\n")
             sock.sendall((user_input + "\n").encode()) 
-def receive_jobs(response):
-    server_response = response.readline().rstrip("\n")
-    return server_response
-
+def receive_jobs(response, sending = False):
+     while sending:
+        server_response = response.readline().rstrip("\n")
+        
+        
+        # server_response = response_reader.readline().rstrip("\n")
+        if server_response == "DONE":
+            sending = False
+        
+                                        # Adds the package to the received package list
+        else:    
+            completed_jobs.append(server_response)
+            read_response()
+  
 t1 = threading.Thread()
 t2 = threading.Thread()
 
@@ -87,27 +91,27 @@ def main():
 
     host_name = sys.argv[1]
     port_number = int(sys.argv[2])
-
+    
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_socket:
             client_socket.connect((host_name, port_number))
 
             with client_socket.makefile("r") as response_reader:
-                send_jobs(client_socket)
+                recieve_threads =  threading.Thread(target = receive_jobs, args= (response_reader,True) )
+                recieve_threads.start()
+                for i in range(100):
+                    num_jobs = random.randint(1,15)
+                    create_jobs()
+                    decide_sending(num_jobs)
+                    send_jobs(client_socket)
+                    
+
+                
                 
                 sending = True
                     
                      #Determines if line should be kept open to keep reading from server
-                while sending:
-                        finished_job= receive_jobs(response_reader)
-                        # server_response = response_reader.readline().rstrip("\n")
-                        if finished_job == "DONE":
-                            sending = False
-                        
-                                                        # Adds the package to the received package list
-                        else:    
-                            completed_jobs.append(finished_job)
-                            read_response()
+                         
                     # print(f"SERVER RESPONDS: \"{server_response}\"")
                     
 
