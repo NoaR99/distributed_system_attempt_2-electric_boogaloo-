@@ -1,3 +1,8 @@
+"""
+I'm keeping this file because there are pieces of code that I want to keep but updates should not be put here
+"""
+
+
 import socket
 import threading
 import sys

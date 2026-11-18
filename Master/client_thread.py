@@ -1,8 +1,15 @@
+"""
+I'm keeping this file because there are pieces of code that I want to keep but updates should not be put here
+"""
+
+
 import threading
 import socket
 import sys
 
 # ASSUMING client sends ex: "A: 12: 1" where A is the job type 12 is the job id and 2 is the client id
+# Sending to slave "A: 12: B" job of type A job id 12 being processed by slave B
+# Make each incoming client a new thread
 
 
 class ClientThread(threading.Thread):
@@ -12,8 +19,8 @@ class ClientThread(threading.Thread):
         self.client_name = client_name
         self.port_number = port_number
         self.client_lock = threading.Lock()
-        self.a_waiting_list = []   #jobs waiting to be sent to servant a {wait_id:["id", "type"]}
-        self.b_waiting_list = []    #jobs waiting to be sent to servant b {wait_id:["id", "type"]}
+        self.a_waiting_list = []   #jobs waiting to be sent to servant a [["id", "type"]]
+        self.b_waiting_list = []    #jobs waiting to be sent to servant b [["id", "type"]]
         self.outgoing_jobs = {}     #jobs waiting to be sent back out to the client {id: client_id}
         self.a_wait_time = 0        #used to calculate how long a job will take
         self.b_wait_time = 0
