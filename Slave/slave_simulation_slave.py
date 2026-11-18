@@ -83,7 +83,5 @@ def main():
 if __name__ == "__main__":
     main()
 
-
-
-
- 
+# TODO: make sure it parses the job info correctly
+# TODO: make slave A and slave B each separate threads so that both slaves are working at the same time
