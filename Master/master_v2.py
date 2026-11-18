@@ -5,11 +5,22 @@ Things I Need:
 - a port for the client
 - a port for the servant
 """
+
+#open socket to receive messages from clients
+#open sockets to servants
+#determine which servant should receive job
+#send job info to correct servent
+#receive completed job from server
+#send completed job back to correct client
+
 import sys
 import socket
 import threading
+
+from Master.servant_socket import ServantSocket
 from waiting_lists import WaitList
 from client_thread_v2 import *
+from client_socket import *
 
 def main():
     wait_list_a = WaitList("A")
@@ -23,11 +34,11 @@ def main():
     host_name = sys.argv[2]
     servant_port_number = sys.argv[3]
 
-    try:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
-            server_socket.bind(('', client_port_number))
-            server_socket.listen()
-            while True:
-                client_socket, client_address = server_socket.accept()
-                client_thread = ClientThread(client_socket, client_address, wait_list_a, wait_list_b)
-                client_thread.start()
+    c_socket = ClientSocket(client_port_number, wait_list_a, wait_list_b)
+    c_socket.start()
+    s_socket = ServantSocket(servant_port_number, host_name)
+    s_socket.start()
+
+
+
+

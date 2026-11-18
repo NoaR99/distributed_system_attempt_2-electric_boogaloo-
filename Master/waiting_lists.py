@@ -22,6 +22,10 @@ class WaitList:
             while len(self.waiting_list) == 0:
                 self.condition.wait()
             job = self.waiting_list.pop(0)
+            if job[0] == self.servant_type:
+                self.wait_time -= 2
+            else:
+                self.wait_time -= 10
             return job
 
     def get_wait_time(self):
