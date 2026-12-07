@@ -23,9 +23,9 @@ def main():
         print("Usage: python echo_server.py <port number>", file=sys.stderr)
         sys.exit(1)
 
-    client_port_number = sys.argv[1]
+    client_port_number = int(sys.argv[1])
     host_name = sys.argv[2]
-    servant_port_number = sys.argv[3]
+    servant_port_number = int(sys.argv[3])
 
     c_socket = ClientSocket(client_port_number, wait_list_a, wait_list_b, servant_jobs, client_jobs)
     c_socket.start()
