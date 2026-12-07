@@ -1,4 +1,6 @@
 
+# This file is not really needed
+
 import socket
 import sys
 
@@ -17,7 +19,7 @@ def main():
 
             # waiting for client connection
             client_socket, client_address = server_socket.accept()
-            print(f"[CONNECTED] A client has connected from {client_address} \n")
+            print(f"[CONNECTED] A client has connected from {client_address}\n")
 
             with client_socket:
                 # 1) send first message to the client when they connectgit a
@@ -36,7 +38,7 @@ def main():
 
                         # initial request to send packets
                         if users_request == "Slave connected to master":
-                            # job [job_type, job_id]
+                            # job [job_type, job_id, slave type ]
                             response = "['A', '001', 'A']"
                             print(f"[RESPONDING] {response}\n")
                             client_socket.sendall((f"{response} \n").encode())  
