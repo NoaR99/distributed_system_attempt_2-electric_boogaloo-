@@ -12,7 +12,6 @@ locksmith = threading.Lock()
 class Job():
     def __init__(self, c_id, j_id, p_state):
         self.c_id = c_id
-
         self.j_id = j_id
         self.p_state = p_state
 
@@ -31,7 +30,7 @@ def decide_sending(num_jobs):
     
     for i in to_be_sent:
         print(i.j_id, i.p_state)
-        str_to_be_sent.append(i.c_id +"-"+ i.p_state+ ":"+(str(i.j_id))) #need to figure out formatting
+        str_to_be_sent.append(i.c_id +":"+ i.p_state+ ":"+(str(i.j_id))) #need to figure out formatting
 
     
 def send_jobs(sock):
