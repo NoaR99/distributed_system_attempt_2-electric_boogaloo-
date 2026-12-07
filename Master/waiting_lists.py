@@ -1,5 +1,7 @@
 import threading
-
+"""
+shared waitlists that determine how long the wait for a particular servant is
+"""
 
 class WaitList:
     def __init__(self, servant_type):
@@ -26,7 +28,8 @@ class WaitList:
                 self.wait_time -= 2
             else:
                 self.wait_time -= 10
-            return job
 
     def get_wait_time(self):
         return self.wait_time
+
+
