@@ -15,8 +15,7 @@ initialize shared resources, sockets, and arguments
 def main():
     wait_list_a = WaitList("A")
     wait_list_b = WaitList("B")
-    servant_jobs = JobDict()
-    client_jobs = JobList()
+    client_jobs = JobList()  # list of completed jobs that can be sent back to the client
 
 
     if len(sys.argv) != 4:
@@ -27,10 +26,13 @@ def main():
     host_name = sys.argv[2]
     servant_port_number = int(sys.argv[3])
 
-    c_socket = ClientSocket(client_port_number, wait_list_a, wait_list_b, servant_jobs, client_jobs)
+    c_socket = ClientSocket(client_port_number, wait_list_a, wait_list_b, client_jobs)
     c_socket.start()
-    s_socket = ServantSocket(servant_port_number, host_name, wait_list_a, wait_list_b, servant_jobs, client_jobs)
+    s_socket = ServantSocket(servant_port_number, host_name, wait_list_a, wait_list_b, client_jobs)
     s_socket.start()
+
+if __name__ == "__main__":
+    main()
 
 
 
