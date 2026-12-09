@@ -32,4 +32,7 @@ class WaitList:
     def get_wait_time(self):
         return self.wait_time
 
+    def __len__(self):
+        return len(self.waiting_list)
+
 

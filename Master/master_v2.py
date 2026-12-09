@@ -2,7 +2,7 @@ import sys
 import socket
 import threading
 
-from Master.servant_socket import ServantSocket
+from servant_socket import ServantSocket
 from waiting_lists import WaitList
 from client_thread_v2 import *
 from client_socket import *
