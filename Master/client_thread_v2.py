@@ -26,23 +26,23 @@ class ClientThread(threading.Thread):
                         self.wait_list_a.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:A")
                     elif this_job[0] == "B" and self.wait_list_b.get_wait_time() == 0:          #servant B is available job is type B
                         self.wait_list_b.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:B")
-                    else:                                                                       #calculate wait times and determine which servant would be more efficient
+                    else:     
+                        
+                        wait_time_a = self.wait_list_a.get_wait_time()
+                        wait_time_b = self.wait_list_b.get_wait_time()
+                        #calculate wait times and determine which servant would be more efficient
                         if this_job[0] == "A":
-                            wait_time_a = self.wait_list_a.get_wait_time()
                             wait_time_a += 2
-                            wait_time_b = self.wait_list_b.get_wait_time()
                             wait_time_b += 10
                         elif this_job[0] == "B":
-                            wait_time_a = self.wait_list_a.get_wait_time()
                             wait_time_a += 10
-                            wait_time_b = self.wait_list_b.get_wait_time()
                             wait_time_b += 2
                         if wait_time_a < wait_time_b:
                             self.wait_list_a.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:A")
                         elif wait_time_a >= wait_time_b:
                             self.wait_list_b.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:B")
 
-                    while this_job[1] not in self.client_jobs:
+                    while self.client_jobs.check(this_job[1]) == False:
                         time.sleep(.1)
                     response = f"{str(this_job[1])}:{str(this_job[2])}"
                     print(f"master -> client: job: \"{response}\" sent")
