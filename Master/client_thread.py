@@ -48,7 +48,7 @@ class ClientThread(threading.Thread):
                             print("Assigning job \"{this_job[1]\" to Slave B")
 
                     while not self.client_jobs.check(this_job[1]):
-                        time.sleep(.1)
+                        continue
                     response = f"{str(this_job[1])}:{str(this_job[2])}"
                     print(f"Returning completed job \"{response}\" to Client")
                     self.client_socket.sendall((response + "\n").encode())
