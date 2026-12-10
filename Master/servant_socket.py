@@ -17,19 +17,10 @@ class ServantSocket(threading.Thread):
         self.wait_list_b = wait_list_b
 
     def run(self):
-        """
-         try:
-             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as servant_socket:
-                 servant_socket.connect((self.host, self.port))
-                 servant_a = ServantThread(servant_socket, self.wait_list_a, self.servant_jobs, self.client_jobs)
-                 servant_a.start()
-                 servant_b = ServantThread(servant_socket, self.wait_list_b, self.servant_jobs, self.client_jobs)
-                 servant_b.start()
-         """
-
         try:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as servant_socket:
                 servant_socket.connect((self.host, self.port))
+                print(f"[MASTER] connecting to Slave on {self.host}:{self.port}")
 
                 with servant_socket.makefile("r") as response_reader:
                     send = SendThread(self.wait_list_a, self.wait_list_b, self.client_jobs, servant_socket)

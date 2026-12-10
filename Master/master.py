@@ -1,21 +1,14 @@
 import sys
-import socket
-import threading
 
 from servant_socket import ServantSocket
 from waiting_lists import WaitList
-from client_thread_v2 import *
-from client_socket import *
-from job_lists import *
+from client_socket import ClientSocket
+from job_lists import JobList
 
 """
 initialize shared resources, sockets, and arguments
 """
 
-#TODO 1 fix github situation
-#TODO 2 make the master code work for more than 1 client
-#TODO 3 delete unnecessary code and condense files
-#TODO 4 add print statements
 
 def main():
     wait_list_a = WaitList("A")
@@ -31,8 +24,10 @@ def main():
     host_name = sys.argv[2]
     servant_port_number = int(sys.argv[3])
 
-    c_socket = ClientSocket(client_port_number, wait_list_a, wait_list_b, client_jobs)
-    c_socket.start()
+    c_socket1 = ClientSocket(client_port_number, wait_list_a, wait_list_b, client_jobs)
+    c_socket1.start()
+    c_socket2 = ClientSocket(client_port_number, wait_list_b, wait_list_b, client_jobs)
+    c_socket2.start()
     s_socket = ServantSocket(servant_port_number, host_name, wait_list_a, wait_list_b, client_jobs)
     s_socket.start()
 

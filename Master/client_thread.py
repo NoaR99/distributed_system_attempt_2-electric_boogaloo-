@@ -18,7 +18,7 @@ class ClientThread(threading.Thread):
         with self.client_socket:
             with self.client_socket.makefile('r') as client_request:
                 for line in client_request:
-                    print(f"client -> master: job: \"{line}\" received")                  # extract job info from client
+                    print(f"received job \"{line}\" from Client")       # extract job info from client
                     this_job = line.strip().split(":")                  # this job ex ["A", "12", "2"}
                                                                         # A is job type 12 is job_id 2 is client_id
                     #determine which servant should get this job
@@ -42,10 +42,10 @@ class ClientThread(threading.Thread):
                         elif wait_time_a >= wait_time_b:
                             self.wait_list_b.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:B")
 
-                    while self.client_jobs.check(this_job[1]) == False:
+                    while not self.client_jobs.check(this_job[1]):
                         time.sleep(.1)
                     response = f"{str(this_job[1])}:{str(this_job[2])}"
-                    print(f"master -> client: job: \"{response}\" sent")
+                    print(f"Returning job \"{response}\" to Client")
                     self.client_socket.sendall((response + "\n").encode())
                     self.client_jobs.remove(this_job[1])
 
