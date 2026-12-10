@@ -12,6 +12,11 @@ from job_lists import *
 initialize shared resources, sockets, and arguments
 """
 
+#TODO 1 fix github situation
+#TODO 2 make the master code work for more than 1 client
+#TODO 3 delete unnecessary code and condense files
+#TODO 4 add print statements
+
 def main():
     wait_list_a = WaitList("A")
     wait_list_b = WaitList("B")
