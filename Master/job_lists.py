@@ -36,3 +36,6 @@ class JobList:
             self.condition.notify_all()
             self.condition.notify_all()
         return j
+    
+    def check (self, item):
+        return item in self.job_list

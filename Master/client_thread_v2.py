@@ -42,7 +42,7 @@ class ClientThread(threading.Thread):
                         elif wait_time_a >= wait_time_b:
                             self.wait_list_b.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:B")
 
-                    while this_job[1] not in self.client_jobs:
+                    while self.client_jobs.check(this_job[1]) == False:
                         time.sleep(.1)
                     response = f"{str(this_job[1])}:{str(this_job[2])}"
                     print(f"master -> client: job: \"{response}\" sent")
