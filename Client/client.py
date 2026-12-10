@@ -16,7 +16,7 @@ class Job():
         self.p_state = p_state
 
 def create_jobs(c_num):
-    for i in range(10):
+    for i in range(60):
         a = Job(c_num,i, random.choice("AB"))
         print(f"{a.c_id} Job: {a.j_id}{a.p_state} has been created")
         jobs.append(a)
@@ -26,11 +26,11 @@ def decide_sending(num_jobs):
     
     to_be_sent = jobs[0:num_jobs]
     del jobs[0:num_jobs]
-    print(to_be_sent)
+    # print(to_be_sent)
     
     for i in to_be_sent:
-        print(i.j_id, i.p_state)
-        str_to_be_sent.append(i.c_id +":"+ i.p_state+ ":"+(str(i.j_id))) #need to figure out formatting
+        # print(i.j_id, i.p_state)
+        str_to_be_sent.append(i.p_state+ ":"+(str(i.j_id))+':'+i.c_id ) #need to figure out formatting
 
     
 def send_jobs(sock):
