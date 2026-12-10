@@ -14,6 +14,7 @@ def main():
     wait_list_a = WaitList("A")
     wait_list_b = WaitList("B")
     client_jobs = JobList()  # list of completed jobs that can be sent back to the client
+    in_progress_jobs = JobList() # list of jobs currently in progress (only has max 2 items at a time
 
 
     if len(sys.argv) != 4:
@@ -28,7 +29,7 @@ def main():
     c_socket1.start()
     c_socket2 = ClientSocket(client_port_number, wait_list_b, wait_list_b, client_jobs)
     c_socket2.start()
-    s_socket = ServantSocket(servant_port_number, host_name, wait_list_a, wait_list_b, client_jobs)
+    s_socket = ServantSocket(servant_port_number, host_name, wait_list_a, wait_list_b, client_jobs, in_progress_jobs)
     s_socket.start()
 
 if __name__ == "__main__":

@@ -24,8 +24,11 @@ class ClientThread(threading.Thread):
                     #determine which servant should get this job
                     if this_job[0] == "A" and self.wait_list_a.get_wait_time() == 0:            #servant A is available job is type A
                         self.wait_list_a.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:A")
+                        print("Assigning job \"{this_job[1]\" to Slave A")
                     elif this_job[0] == "B" and self.wait_list_b.get_wait_time() == 0:          #servant B is available job is type B
                         self.wait_list_b.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:B")
+                        print("Assigning job \"{this_job[1]\" to Slave B")
+
                     else:     
                         
                         wait_time_a = self.wait_list_a.get_wait_time()
@@ -39,13 +42,15 @@ class ClientThread(threading.Thread):
                             wait_time_b += 2
                         if wait_time_a < wait_time_b:
                             self.wait_list_a.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:A")
+                            print("Assigning job \"{this_job[1]\" to Slave A")
                         elif wait_time_a >= wait_time_b:
                             self.wait_list_b.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:B")
+                            print("Assigning job \"{this_job[1]\" to Slave B")
 
                     while not self.client_jobs.check(this_job[1]):
                         time.sleep(.1)
                     response = f"{str(this_job[1])}:{str(this_job[2])}"
-                    print(f"Returning job \"{response}\" to Client")
+                    print(f"Returning completed job \"{response}\" to Client")
                     self.client_socket.sendall((response + "\n").encode())
                     self.client_jobs.remove(this_job[1])
 
