@@ -37,7 +37,8 @@ class WaitList:
     # change
 
     def get_first(self):
-        return self.waiting_list[0]
+        if len(self.waiting_list) > 0:
+            return self.waiting_list[0]
 
     def get_first_id(self):
         if len(self.waiting_list) > 0:

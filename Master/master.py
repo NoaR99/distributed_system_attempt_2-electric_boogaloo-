@@ -32,6 +32,13 @@ def main():
     s_socket = ServantSocket(servant_port_number, host_name, wait_list_a, wait_list_b, client_jobs, in_progress_jobs)
     s_socket.start()
 
+    c_socket1.join()
+    c_socket2.join()
+    s_socket.join()
+
+
+
+
 if __name__ == "__main__":
     main()
 
