@@ -41,10 +41,10 @@ class RecvThread (threading.Thread):
             if self.rr is not None:
                 response = self.rr.readline().rstrip("\n")
                 self.client_jobs.add(response)
-                if response == self.wait_list_a.get_first()[1]:
+                if response == self.wait_list_a.get_first_id():
                     self.in_progress_jobs.remove(self.wait_list_a.get_first())
                     self.wait_list_a.remove_from_wait_list()
-                if response == self.wait_list_b.get_first()[1]:
+                if response == self.wait_list_b.get_first_id():
                     self.in_progress_jobs.remove(self.wait_list_b.get_first())
                     self.wait_list_b.remove_from_wait_list()
                 print(f"Received completed job \"{response}\" from Slave")

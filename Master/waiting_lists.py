@@ -39,3 +39,6 @@ class WaitList:
     def get_first(self):
         return self.waiting_list[0]
 
+    def get_first_id(self):
+        return self.waiting_list[0][1]
+
