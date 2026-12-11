@@ -15,13 +15,13 @@ class SendThread (threading.Thread):
             if len(self.wait_list_a) > 0:
                 first_a = self.wait_list_a.get_first()
                 if not self.in_progress_jobs.check(first_a):
-                    self.servant_socket.sendall((str(first_a) + "\n").encode())
+                    self.servant_socket.sendall((f"{first_a[0]}:{first_a[1]}:A" + "\n").encode())
                     print(f"Sending job \"{first_a}\" to Slave")
                     self.in_progress_jobs.add(first_a)
             if len(self.wait_list_b) > 0:
                 first_b = self.wait_list_b.get_first()
                 if not self.in_progress_jobs.check(first_b):
-                    self.servant_socket.sendall((str(first_b) + "\n").encode())
+                    self.servant_socket.sendall((f"{first_b[0]}:{first_b[1]}:B" + "\n").encode())
                     print(f"Sending job \"{first_b}\" to Slave")
                     self.in_progress_jobs.add(first_b)
             else:
