@@ -53,7 +53,7 @@ def main():
                     job_type, job_id, process_type = job_info[0], job_info[1], job_info[2]
 
                     # 3) print the job
-                    print(f"[JOB RECEIVED] Job type: {job_type}, Job ID: {job_id}, Processing on: Slave {process_type}\n")
+                    print(f"[JOB RECEIVED] Job type: {job_type}, Job ID: {job_id}\n")
 
                     # 4) process the job - sends to slaveA or slaveB based on process type 
                     # job_type and process_type may not match --> 
