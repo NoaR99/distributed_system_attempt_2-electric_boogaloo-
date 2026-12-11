@@ -13,17 +13,17 @@ class SendThread (threading.Thread):
     def run(self):
         while True:
             if len(self.wait_list_a) > 0:
-                first_a = self.wait_list_a[0]
+                first_a = self.wait_list_a.get_first()
                 if not self.in_progress_jobs.check(first_a):
-                    self.servant_socket.sendall((str(self.wait_list_a.waiting_list[0]) + "\n").encode())
-                    print(f"Sending job \"{self.wait_list_a.waiting_list[0]}\" to Slave")
-                    self.in_progress_jobs.add(self.wait_list_a[0])
+                    self.servant_socket.sendall((str(first_a) + "\n").encode())
+                    print(f"Sending job \"{first_a}\" to Slave")
+                    self.in_progress_jobs.add(first_a)
             if len(self.wait_list_b) > 0:
-                first_b = self.wait_list_b[0]
+                first_b = self.wait_list_b.get_first()
                 if not self.in_progress_jobs.check(first_b):
-                    self.servant_socket.sendall((str(self.wait_list_b.waiting_list[0]) + "\n").encode())
-                    print(f"Sending job \"{self.wait_list_b.waiting_list[0]}\" to Slave")
-                    self.in_progress_jobs.add(self.wait_list_a[0])
+                    self.servant_socket.sendall((str(first_b) + "\n").encode())
+                    print(f"Sending job \"{first_b}\" to Slave")
+                    self.in_progress_jobs.add(first_b)
             else:
                 continue
 
@@ -41,11 +41,11 @@ class RecvThread (threading.Thread):
             if self.rr is not None:
                 response = self.rr.readline().rstrip("\n")
                 self.client_jobs.add(response)
-                if response == self.wait_list_a[0][1]:
-                    self.in_progress_jobs.remove(self.wait_list_a[0])
+                if response == self.wait_list_a.get_first()[1]:
+                    self.in_progress_jobs.remove(self.wait_list_a.get_first())
                     self.wait_list_a.remove_from_wait_list()
-                if response == self.wait_list_b[0][1]:
-                    self.in_progress_jobs.remove(self.wait_list_b[0])
+                if response == self.wait_list_b.get_first()[1]:
+                    self.in_progress_jobs.remove(self.wait_list_b.get_first())
                     self.wait_list_b.remove_from_wait_list()
                 print(f"Received completed job \"{response}\" from Slave")
             else:

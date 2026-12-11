@@ -36,4 +36,6 @@ class WaitList:
         return len(self.waiting_list)
     # change
 
+    def get_first(self):
+        return self.waiting_list[0]
 
