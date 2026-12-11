@@ -41,11 +41,11 @@ class ClientThread(threading.Thread):
                             wait_time_a += 10
                             wait_time_b += 2
                         if wait_time_a < wait_time_b:
-                            self.wait_list_a.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:A")
-                            print("Assigning job \"{this_job[1]\" to Slave A")
+                            self.wait_list_a.add_to_wait_list((this_job[0], this_job[1], "A"))
+                            print(f"Assigning job \"{this_job[1]}\" to Slave A")
                         elif wait_time_a >= wait_time_b:
-                            self.wait_list_b.add_to_wait_list(f"{this_job[0]}:{this_job[1]}:B")
-                            print("Assigning job \"{this_job[1]\" to Slave B")
+                            self.wait_list_b.add_to_wait_list((this_job[0], this_job[1], "B"))
+                            print(f"Assigning job \"{this_job[1]}\" to Slave B")
 
                     while not self.client_jobs.check(this_job[1]):
                         continue
