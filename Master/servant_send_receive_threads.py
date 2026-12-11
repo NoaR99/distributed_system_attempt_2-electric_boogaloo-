@@ -12,14 +12,18 @@ class SendThread (threading.Thread):
 
     def run(self):
         while True:
-            if len(self.wait_list_a) > 0 and not self.in_progress_jobs.check(self.wait_list_a[0]):
-                self.servant_socket.sendall((str(self.wait_list_a.waiting_list[0]) + "\n").encode())
-                print(f"Sending job \"{self.wait_list_a.waiting_list[0]}\" to Slave")
-                self.in_progress_jobs.add(self.wait_list_a[0])
-            if len(self.wait_list_b) > 0 and not self.in_progress_jobs.check(self.wait_list_b[0]):
-                self.servant_socket.sendall((str(self.wait_list_b.waiting_list[0]) + "\n").encode())
-                print(f"Sending job \"{self.wait_list_b.waiting_list[0]}\" to Slave")
-                self.in_progress_jobs.add(self.wait_list_a[0])
+            if len(self.wait_list_a) > 0:
+                first_a = self.wait_list_a[0]
+                if not self.in_progress_jobs.check(first_a):
+                    self.servant_socket.sendall((str(self.wait_list_a.waiting_list[0]) + "\n").encode())
+                    print(f"Sending job \"{self.wait_list_a.waiting_list[0]}\" to Slave")
+                    self.in_progress_jobs.add(self.wait_list_a[0])
+            if len(self.wait_list_b) > 0:
+                first_b = self.wait_list_b[0]
+                if not self.in_progress_jobs.check(first_b):
+                    self.servant_socket.sendall((str(self.wait_list_b.waiting_list[0]) + "\n").encode())
+                    print(f"Sending job \"{self.wait_list_b.waiting_list[0]}\" to Slave")
+                    self.in_progress_jobs.add(self.wait_list_a[0])
             else:
                 continue
 
