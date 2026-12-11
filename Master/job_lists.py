@@ -1,6 +1,6 @@
 import threading
 """
-shared list to track job coming in and going out
+shared list to track jobs used for in_progress_jobs and client_jobs
 """
 
 class JobList:

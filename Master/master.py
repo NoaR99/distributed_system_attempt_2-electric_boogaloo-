@@ -6,7 +6,8 @@ from client_socket import ClientSocket
 from job_lists import JobList
 
 """
-initialize shared resources, sockets, and arguments
+initialize shared resources, and sockets 
+    -> next file: client_socket.py
 """
 
 

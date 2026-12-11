@@ -5,6 +5,7 @@ from servant_send_receive_threads import *
 
 """
 thread that opens the socket between master and servant
+    -> next file: servant_send_receive_threads.py
 """
 
 class ServantSocket(threading.Thread):
@@ -23,6 +24,7 @@ class ServantSocket(threading.Thread):
                 print(f"[MASTER] connecting to Slave on {self.host}:{self.port}")
 
                 with servant_socket.makefile("r") as response_reader:
+                    #creates two threads so the master can send and receive jobs at the same time
                     send = SendThread(self.wait_list, self.client_jobs, servant_socket, self.in_progress_jobs)
                     send.start()
                     recv = RecvThread(self.client_jobs, response_reader, self.in_progress_jobs, self.wait_list)
