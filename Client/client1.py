@@ -9,34 +9,37 @@ str_to_be_sent = []
 completed = []
 locksmith = threading.Lock()
 
+# class to create one job
 class Job():
     def __init__(self, c_id, j_id, p_state):
         self.c_id = c_id
         self.j_id = j_id
         self.p_state = p_state
 
+# Generates jobs
 def create_jobs(c_num):
     for i in range(8):
-        a = Job(c_num,i, random.choice("AB"))
+        a = Job(c_num,i, random.choice("AB"))  #Randomly choses that job type 
         print(f"{a.c_id} Job: {a.j_id}{a.p_state} has been created")
-        jobs.append(a)
+        jobs.append(a) #job is added to job list
 
-
+# decides which jobs should be sent
 def decide_sending(num_jobs):
     
-    to_be_sent = jobs[0:num_jobs]
-    del jobs[0:num_jobs]
-    # print(to_be_sent)
+    to_be_sent = jobs[0:num_jobs] #adds a  slice of jobs from the generated jobs list using a randomly generated number for where it should cut off
+    del jobs[0:num_jobs] #jobs are removed from the job list so the are not sent twice
     
     for i in to_be_sent:
-        # print(i.j_id, i.p_state)
-        str_to_be_sent.append(i.p_state+ ":"+(str(i.j_id))+':'+i.c_id ) #need to figure out formatting
+        str_to_be_sent.append(i.p_state+ ":"+(str(i.j_id))+':'+i.c_id ) #all of the jobs now in to_be_sent are converted into a string to sent ot master
 
-    
+
+# function that sends the jobs to the master 
 def send_jobs(sock):
         for user_input in str_to_be_sent:
             user_input = user_input.rstrip("\n")
-            sock.sendall((user_input + "\n").encode()) 
+            sock.sendall((user_input + "\n").encode())
+
+# creates a lock and simulates different sleeping times before sending the jobs over
 def shaliach_tzibbur(client_socket):
     
         while True:
@@ -47,28 +50,28 @@ def shaliach_tzibbur(client_socket):
                 
                  decide_sending(num_jobs)
             send_jobs(client_socket)
-            with locksmith:
+            with locksmith: # the lock
                 print(f"sending {str_to_be_sent}")
                 str_to_be_sent.clear()
                 if not jobs:
                      break
                     
-            time.sleep(random.randint(2,10))
-        # client_socket.sendall(("DONE\n").encode())
+            time.sleep(random.randint(2,10)) #decides whethere it sleeps for 2 or 10 seconds between sending jobs
 
+# function to get jobs back with a lock
 def receive_jobs(response, sending = False):
   
         while sending:
             server_response = response.readline().rstrip("\n")
 
             if server_response == "DONE" or server_response == "":
-                sending = False
+                sending = False 
             else:
-                with locksmith:    
+                with locksmith:    #the lock
                     completed.append(server_response)
                     print(f"job{server_response}is complete")
   
-
+#the fun
 def main():
     if len(sys.argv) != 4:
         print("Usage: python echo_client.py <host name> <port number> <client number>", file=sys.stderr)
