@@ -49,7 +49,7 @@ class ClientThread(threading.Thread):
 
                     while not self.client_jobs.check(this_job[1]):
                         continue
-                    response = f"{str(this_job[1])}:{str(this_job[2])}"
+                    response = f"{str(this_job[1])}"
                     print(f"Returning completed job \"{response}\" to Client")
                     self.client_socket.sendall((response + "\n").encode())
                     self.client_jobs.remove(this_job[1])
