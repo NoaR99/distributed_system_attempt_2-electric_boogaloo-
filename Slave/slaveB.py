@@ -1,0 +1,82 @@
+
+import time 
+import sys
+import socket
+import threading
+import queue
+from slave_class import Slave
+
+def main():
+
+    # reading the host and port number from command line args
+    if len(sys.argv) != 3:
+        print("Usage: python slave_server.py <host name> <port number>", file=sys.stderr)
+        sys.exit(1)
+
+    host_name = sys.argv[1]
+    port_number = int(sys.argv[2])
+
+    try:
+        # create a socket as a server and binds to host/port
+        # waits for incoming connection
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
+            server_socket.bind((host_name, port_number))
+            server_socket.listen(1)
+            print(f"\n[SERVER] Listening on port {host_name}:{port_number}\n") 
+
+            # accept connection from client
+            client_socket, client_address = server_socket.accept()
+            print(f"[SERVER] Client connected from {client_address} \n")
+
+            #  creating slaveA and slaveB
+            socket_lock = threading.Lock()
+            slaveB = Slave("B", client_socket, socket_lock)
+            slaveB.start()
+
+            # read from incoming socket
+            with client_socket, client_socket.makefile("r") as response_reader:
+                for line in response_reader:
+                    # 1) Read the message from the client
+                    # "A:12:B\n"
+                    job_response = line.rstrip()
+                    if not job_response:
+                        continue
+
+                    # 2) print job received
+                    # "A:12:B"
+                    print(f"[JOB INFO RECEIVED] \"{job_response}\"\n")
+
+                    #  3) parse the job info
+                    # example: job type = "A", job_id = "12", process_type = "B"
+                    job_info = job_response.split(":")
+                    # ["A":"12":"B"]
+                    job_type, job_id, process_type = job_info[0], job_info[1], job_info[2]
+
+                    # 3) print the job
+                    print(f"[JOB RECEIVED] Job type: {job_type}, Job ID: {job_id}, Processing on: Slave {process_type}\n")
+
+                    # 4) process the job - sends to slaveA or slaveB based on process type 
+                    # job_type and process_type may not match --> 
+                    # ex: A slave may be type A but sent to slave B
+                    
+                    slaveB.job_q.put((job_type, job_id))
+                # when finished, add None to the Qs to make sure slaves finish work so not prematurely shut down
+                slaveB.job_q.put(None)
+                slaveB.join()          
+            print("[SERVER] Client disconnected. Shutting down.")
+
+    except socket.gaierror:
+        print(f"Don't know about host {host_name}", file=sys.stderr)
+        sys.exit(1)
+    except OSError as e:
+        print(f"Couldn't get I/O for the connection to {host_name}", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# print on screen
+# sending to master: job id 
+# also fix print statement where mixed up job type and id

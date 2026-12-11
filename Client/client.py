@@ -16,7 +16,7 @@ class Job():
         self.p_state = p_state
 
 def create_jobs(c_num):
-    for i in range(60):
+    for i in range(8):
         a = Job(c_num,i, random.choice("AB"))
         print(f"{a.c_id} Job: {a.j_id}{a.p_state} has been created")
         jobs.append(a)
