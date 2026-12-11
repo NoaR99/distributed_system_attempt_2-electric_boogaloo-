@@ -32,6 +32,7 @@ class Slave(threading.Thread):
             time.sleep(10)
         with self.socket_lock:
                     print(f"Job {job_id} is complete\n")
+                    print(f"Sending to master: {job_id}\n")
                     self.client_socket.sendall(f"{str(job_id)}\n".encode())
     def run(self):
         while True:
@@ -118,4 +119,7 @@ def main():
 if __name__ == "__main__":
     main()
 
-# TODO: make slave A and slave B each separate threads so that both slaves are working at the same time
+
+# print on screen
+# sending to master: job id 
+# also fix print statement where mixed up job type and id
