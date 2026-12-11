@@ -16,7 +16,7 @@ class SendThread (threading.Thread):
                 if not self.in_progress_jobs.check(first):
                     if first is not None:
                         self.servant_socket.sendall((f"{first[0]}:{first[1]}:{first[2]}" + "\n").encode())
-                        print(f"Sending job \"{first}\" to Slave")
+                        print(f"Sending job {first[0]}:{first[1]}:{first[2]} to Slave")
                         self.in_progress_jobs.add(first)
             else:
                 continue
