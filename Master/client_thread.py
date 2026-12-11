@@ -24,10 +24,10 @@ class ClientThread(threading.Thread):
                     #determine which servant should get this job
                     if this_job[0] == "A" and self.wait_list_a.get_wait_time() == 0:            #servant A is available job is type A
                         self.wait_list_a.add_to_wait_list((this_job[0], this_job[1], "A"))
-                        print("Assigning job \"{this_job[1]\" to Slave A")
+                        print(f"Assigning job \"{this_job[1]}\" to Slave A")
                     elif this_job[0] == "B" and self.wait_list_b.get_wait_time() == 0:          #servant B is available job is type B
                         self.wait_list_b.add_to_wait_list((this_job[0], this_job[1], "B"))
-                        print("Assigning job \"{this_job[1]\" to Slave B")
+                        print(f"Assigning job \"{this_job[1]}\" to Slave B")
 
                     else:     
                         
