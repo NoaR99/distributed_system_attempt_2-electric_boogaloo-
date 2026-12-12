@@ -28,7 +28,7 @@ def main():
             client_socket, client_address = server_socket.accept()
             print(f"[SERVER] Client connected from {client_address} \n")
 
-            #  creating slaveA and slaveB
+            #  creating slaveA 
             socket_lock = threading.Lock()
             slaveA = Slave("A", client_socket, socket_lock)
             slaveA.start()
@@ -55,7 +55,7 @@ def main():
                     # 3) print the job
                     print(f"[JOB RECEIVED] Job type: {job_type}, Job ID: {job_id}\n")
 
-                    # 4) process the job - sends to slaveA or slaveB based on process type 
+                    # 4) process the job -
                     # job_type and process_type may not match --> 
                     # ex: A slave may be type A but sent to slave B
                     slaveA.job_q.put((job_type, job_id))

@@ -1,9 +1,7 @@
-
-import time 
+ 
 import sys
 import socket
 import threading
-import queue
 from slave_class import Slave
 
 def main():
@@ -28,7 +26,7 @@ def main():
             client_socket, client_address = server_socket.accept()
             print(f"[SERVER] Client connected from {client_address} \n")
 
-            #  creating slaveA and slaveB
+            #  creating slaveB
             socket_lock = threading.Lock()
             slaveB = Slave("B", client_socket, socket_lock)
             slaveB.start()
@@ -47,7 +45,7 @@ def main():
                     print(f"[JOB INFO RECEIVED] \"{job_response}\"\n")
 
                     #  3) parse the job info
-                    # example: job type = "A", job_id = "12", process_type = "B"
+                    # example: job type = "A", job_id = "12", process type = "B"
                     job_info = job_response.split(":")
                     # ["A":"12":"B"]
                     job_type, job_id, process_type = job_info[0], job_info[1], job_info[2]
@@ -55,7 +53,7 @@ def main():
                     # 3) print the job
                     print(f"[JOB RECEIVED] Job type: {job_type}, Job ID: {job_id}\n")
 
-                    # 4) process the job - sends to slaveA or slaveB based on process type 
+                    # 4) process the job -
                     # job_type and process_type may not match --> 
                     # ex: A slave may be type A but sent to slave B
                     
@@ -76,7 +74,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-
-# print on screen
-# sending to master: job id 
-# also fix print statement where mixed up job type and id
