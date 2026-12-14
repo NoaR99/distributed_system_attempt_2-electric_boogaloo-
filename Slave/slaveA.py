@@ -1,9 +1,7 @@
 
-import time 
 import sys
 import socket
 import threading
-import queue
 from slave_class import Slave
 
 def main():
@@ -75,8 +73,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-# print on screen
-# sending to master: job id 
-# also fix print statement where mixed up job type and id
